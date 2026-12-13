@@ -1,7 +1,13 @@
 <picture>
+  <source media="(max-width: 640px) and (prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/hero-mobile-dark-static.svg">
+  <source media="(max-width: 640px) and (prefers-reduced-motion: reduce) and (prefers-color-scheme: light)" srcset="assets/hero-mobile-light-static.svg">
+  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="assets/hero-mobile-dark.svg">
+  <source media="(max-width: 640px) and (prefers-color-scheme: light)" srcset="assets/hero-mobile-light.svg">
+  <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/hero-dark-static.svg">
+  <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: light)" srcset="assets/hero-light-static.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/hero-light.svg">
-  <img alt="Hariharan B: CSE undergraduate and Software Developer Intern at CDI, NIT Tiruchirappalli, building backend, iOS and intelligent systems." src="assets/hero-dark.svg" width="100%">
+  <img alt="Hariharan B. Engineering the Next Generation of Intelligent Systems. CSE undergraduate: backend engineering, iOS development, AI. Software Developer Intern, Centre for Digital Infrastructure, NIT Tiruchirappalli (Winter 2026)." src="assets/hero-dark.svg" width="100%">
 </picture>
 
 <p align="center"><a href="https://proj-three-kappa.vercel.app"><b>Portfolio</b></a> · <a href="https://www.linkedin.com/in/hariharan17128"><b>LinkedIn</b></a> · <a href="mailto:hariharanb953@gmail.com"><b>Email</b></a></p>

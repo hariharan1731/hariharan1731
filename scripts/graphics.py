@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Every graphic on github.com/hariharan1731, in dark and light.
 
-  graphics.py static [YYYY-MM-DD]   hero, experience, cards, stack, metrics, footer (date drives the internship status)
+  graphics.py static [YYYY-MM-DD]   experience, cards, stack, metrics, footer (date drives the internship status)
   graphics.py activity [file]       weekly contributions from the GitHub GraphQL API (or a JSON file offline)
 
 Plain SVG + CSS/SMIL only: GitHub serves README images without scripts. Every element is visible in the
@@ -309,7 +309,7 @@ if __name__ == "__main__":
     for name, t in T.items():
         if mode == "static":
             today = dt.date.fromisoformat(sys.argv[2]) if len(sys.argv) > 2 else ist_today()
-            (OUT / f"hero-{name}.svg").write_text(hero(t, today))
+            # hero banner now comes from scripts/hero.py (Concept C); not regenerated here
             (OUT / f"experience-{name}.svg").write_text(experience(t, today))
             (OUT / f"stack-{name}.svg").write_text(stack(t))
             (OUT / f"metrics-{name}.svg").write_text(metrics(t))
