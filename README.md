@@ -5,7 +5,7 @@
 </picture>
 
 <p align="center">
-  <a href="https://proj-hari-b62b.vercel.app"><b>Portfolio</b></a> &nbsp;·&nbsp;
+  <a href="https://proj-three-kappa.vercel.app"><b>Portfolio</b></a> &nbsp;·&nbsp;
   <a href="https://linkedin.com/in/hariharan17128"><b>LinkedIn</b></a> &nbsp;·&nbsp;
   <a href="mailto:hariharanb953@gmail.com"><b>Email</b></a>
 </p>
@@ -65,7 +65,7 @@ I'm a Computer Science and Engineering undergraduate at SRM IST Tiruchirappalli,
 </picture>
 </a>
 
-**[Portfolio](https://github.com/hariharan1731/portfolio)**: React + Vite on Vercel, with a serverless contact endpoint (validation, honeypot, throttling) and automated accessibility checks on desktop and mobile. [Live](https://proj-hari-b62b.vercel.app)
+**[Portfolio](https://github.com/hariharan1731/portfolio)**: React + Vite on Vercel, with a serverless contact endpoint (validation, honeypot, throttling) and automated accessibility checks on desktop and mobile. [Live](https://proj-three-kappa.vercel.app)
 
 ## By the numbers
 
