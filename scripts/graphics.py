@@ -129,10 +129,10 @@ def hero(t, today):
 
 # ---------------------------------------------------------------- experience
 def experience(t, today):
-    W, H = 1200, 250
+    W, H = 1000, 250
     st, frac = status(today)
     i = INTERN
-    x0, x1, y = 700, 1130, 150
+    x0, x1, y = 580, 940, 150
     pill_fill = t["c"] if st == "CURRENT" else t["mute"]
     weeks = ["4 Dec", "11 Dec", "18 Dec", "25 Dec", "31 Dec"]
     ticks = ""
@@ -151,11 +151,11 @@ def experience(t, today):
             + tx(60, 58, "EXPERIENCE", 13, t["mute"], MONO, 600, ls="2.5")
             + f'<rect x="196" y="40" width="{len(st)*9+28}" height="26" rx="13" fill="none" stroke="{pill_fill}"/>'
             + tx(210, 58, st, 12, pill_fill, MONO, 700, ls="1.5")
-            + tx(58, 116, i["title"], 44, t["ink"], SANS, 700, ls="-1.2")
+            + tx(58, 116, i["title"], 42, t["ink"], SANS, 700, ls="-1.2")
             + tx(60, 152, i["org"], 21, t["sub"], SANS, 500)
-            + tx(60, 180, i["inst"], 17, t["mute"])
+            + tx(60, 180, i["inst"].replace("National Institute of Technology", "NIT"), 17, t["mute"])
             + tx(60, 214, dur, 14, t["mute"], MONO)
-            + tx(x0, 70, i["official"], 13, t["mute"], MONO)
+            + tx(x0, 70, i["official"], 12, t["mute"], MONO)
             + f'<path d="M{x0} {y}H{x1}" stroke="{t["line"]}" stroke-width="3" stroke-linecap="round"/>'
             + (f'<path class="flow" d="M{x0} {y}H{px:.1f}" stroke="{t["c"]}" stroke-width="3"/>' if frac > 0 else "")
             + (f'<path d="M{x0} {y}H{px:.1f}" stroke="{t["c"]}" stroke-width="3" stroke-linecap="round" opacity=".55"/>' if frac > 0 else "")
@@ -166,13 +166,13 @@ def experience(t, today):
 
 # ---------------------------------------------------------------- project cards
 def arch(t, x, y, nodes, uid):
-    bw, gap, out = 108, 34, ""
+    bw, gap, out = 94, 26, ""
     total = len(nodes) * bw + (len(nodes) - 1) * gap
     for k, n in enumerate(nodes):
         bx = x + k * (bw + gap)
         last = k == len(nodes) - 1
         out += (f'<rect x="{bx}" y="{y}" width="{bw}" height="44" rx="10" fill="{t["raise_"]}" stroke="{t["c"] if last else t["line"]}"/>'
-                + tx(bx + bw / 2, y + 27, n, 14, t["ink"] if last else t["sub"], MONO, anchor="middle"))
+                + tx(bx + bw / 2, y + 27, n, 13, t["ink"] if last else t["sub"], MONO, anchor="middle"))
     path = f"M{x+bw/2} {y+22}H{x+total-bw/2}"
     flow = "".join(f'<circle r="3.2" fill="{t["c"]}"><animateMotion dur="3.4s" begin="-{k*1.13:.2f}s" repeatCount="indefinite" path="{path}"/></circle>' for k in range(3))
     return f'<path d="{path}" stroke="{t["line"]}" stroke-width="1.5"/>' + flow + out
@@ -197,25 +197,25 @@ CARDS = {
 def chip_row(t, x, y, items, size=15):
     out, cx = "", x
     for s in items:
-        w = len(s) * size * .62 + 26
+        w = len(s) * size * .62 + 24
         out += (f'<rect x="{cx}" y="{y}" width="{w:.0f}" height="30" rx="15" fill="none" stroke="{t["line"]}"/>'
                 + tx(cx + w / 2, y + 20, s, size, t["sub"], MONO, anchor="middle"))
-        cx += w + 10
+        cx += w + 8
     return out
 
 
 def card(t, key, c):
-    W, H = 1200, 260
+    W, H = 1000, 260
     m = ""
     for k, (big, small) in enumerate(c["m"]):
-        mx = 60 + k * 175
+        mx = 60 + k * 150
         m += tx(mx, 210, big, 32, t["ink"], SANS, 700, ls="-.5") + tx(mx, 236, small, 14, t["mute"], MONO)
     priv = (f'<rect x="{W-210}" y="34" width="170" height="28" rx="14" fill="none" stroke="{t["line"]}"/>'
             + tx(W - 125, 53, "SOURCE PRIVATE", 12, t["mute"], MONO, 600, "middle", "1.5")) if c.get("private") else (
             f'<circle cx="{W-56}" cy="48" r="5" fill="{t["c"]}"/>' + tx(W - 70, 53, "public", 13, t["mute"], MONO, anchor="end"))
     body = (frame(t, W, H) + tx(60, 76, c["t"], 40, t["ink"], SANS, 700, ls="-1")
             + tx(60, 112, c["line"], 21, t["sub"]) + chip_row(t, 60, 134, c["chips"]) + m
-            + arch(t, 640, 186, c["nodes"], key) + priv)
+            + arch(t, 520, 186, c["nodes"], key) + priv)
     return svg(W, H, f'{c["t"]}: {c["line"]} Built with {", ".join(c["chips"])}. ' + ", ".join(f"{a} {b}" for a, b in c["m"]) + ("." if not c.get("private") else ". Source private."), "", body)
 
 
@@ -228,26 +228,26 @@ STACK = [("BACKEND", ["Java 21", "Spring Boot", "Spring Security", "PostgreSQL",
 
 
 def stack(t):
-    W, rowh = 1200, 56
+    W, rowh = 1000, 56
     H = 48 + rowh * len(STACK) + 20
     body = frame(t, W, H)
     for k, (label, items) in enumerate(STACK):
         y = 40 + k * rowh
-        body += tx(60, y + 21, label, 13, t["c"], MONO, 700, ls="2") + chip_row(t, 210, y, items)
+        body += tx(48, y + 21, label, 12, t["c"], MONO, 700, ls="2") + chip_row(t, 150, y, items, 13.5)
         if k < len(STACK) - 1:
-            body += f'<path d="M60 {y+rowh-8}H{W-60}" stroke="{t["faint"]}"/>'
+            body += f'<path d="M48 {y+rowh-8}H{W-48}" stroke="{t["faint"]}"/>'
     return svg(W, H, "Technology I have shipped with. " + ". ".join(f"{l}: {', '.join(i)}" for l, i in STACK) + ".", "", body)
 
 
 # ---------------------------------------------------------------- metrics
 def metrics(t):
     items = [("653", "automated tests"), ("94.5%", "backend line coverage"), ("17", "browser tests in CI"), ("0", "open security alerts")]
-    W, H = 1200, 136
+    W, H = 1000, 136
     body = frame(t, W, H)
     for k, (big, small) in enumerate(items):
-        cx = 150 + k * 300
+        cx = 125 + k * 250
         if k:
-            body += f'<path d="M{cx-150} 34V102" stroke="{t["line"]}"/>'
+            body += f'<path d="M{cx-125} 34V102" stroke="{t["line"]}"/>'
         body += tx(cx, 76, big, 42, t["ink"], SANS, 700, "middle", "-1") + tx(cx, 106, small, 14, t["mute"], MONO, anchor="middle")
     return svg(W, H, "Engineering metrics: " + ", ".join(f"{a} {b}" for a, b in items) + ".", "", body)
 

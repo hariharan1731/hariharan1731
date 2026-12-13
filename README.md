@@ -68,7 +68,6 @@ CSE undergraduate at SRM IST Tiruchirappalli. I build systems where being wrong 
   <img alt="Weekly GitHub contributions over the last year" src="assets/activity-dark.svg" width="100%">
 </picture>
 
-<sub>Numbers come from CI runs, JaCoCo and the GitHub API. Graphics are plain SVG, redrawn daily by a GitHub Action. Building next: JARVIS, a permission-first AI developer assistant for macOS.</sub>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/footer-dark.svg">
