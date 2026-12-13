@@ -10,7 +10,17 @@
   <a href="mailto:hariharanb953@gmail.com"><b>Email</b></a>
 </p>
 
-I'm a second-year Computer Science student at SRM IST Tiruchirappalli. I'm drawn to the parts of software where being wrong has a cost: money and stock that must reconcile, bookings that must never collide, and AI that has to ask before it acts. I'm looking for backend, full-stack and AI internships.
+I'm a Computer Science and Engineering undergraduate at SRM IST Tiruchirappalli, currently a **Software Developer Intern at the Centre for Digital Infrastructure (CDI), NIT Tiruchirappalli**. I build backend systems, iOS apps and intelligent tools, and I care about system architecture. I'm drawn to the parts of software where being wrong has a cost: money and stock that must reconcile, bookings that must never collide, and AI that has to ask before it acts. 
+
+## Current role
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/internship-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/internship-light.svg">
+  <img alt="Current role: Software Developer Intern, Centre for Digital Infrastructure, NIT Tiruchirappalli, Winter 2026" src="assets/internship-dark.svg" width="100%">
+</picture>
+
+**Software Developer Intern** · Centre for Digital Infrastructure (CDI), NIT Tiruchirappalli · 4–31 December 2026, onsite. Project work at CDI is institutional and isn't published here.
 
 ## Principles I build by
 
@@ -31,27 +41,23 @@ I'm a second-year Computer Science student at SRM IST Tiruchirappalli. I'm drawn
 
 **[Order-to-Audit](https://github.com/hariharan1731/order-to-audit)**: Purchase → production → order → invoice → payment → audit log for a food manufacturer. Gapless GST invoices, row-locked dispatch, idempotent forms, and database triggers that make history impossible to edit. [Case study](https://github.com/hariharan1731/order-to-audit/blob/main/docs/CASE_STUDY.md) · [Threat model](https://github.com/hariharan1731/order-to-audit/blob/main/docs/THREAT_MODEL.md)
 
-<a href="https://github.com/hariharan1731/evora-ios">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/card-smart-ev-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/card-smart-ev-light.svg">
   <img alt="Smart EV: EV charging slot booking where Postgres prevents double bookings. 48 tests." src="assets/card-smart-ev-dark.svg" width="100%">
 </picture>
-</a>
 
-**[Smart EV](https://github.com/hariharan1731/evora-ios)**: Native SwiftUI app for booking EV chargers. A GiST exclusion constraint makes overlapping bookings impossible at the database level, wallet debits run server-side, and Razorpay payments are signature-verified in edge functions.
+**Smart EV** *(source private; a public-safe edition is in progress)*: Native SwiftUI app for booking EV chargers. A GiST exclusion constraint makes overlapping bookings impossible at the database level, wallet debits run server-side, and Razorpay payments are signature-verified in edge functions.
 
-<a href="https://github.com/hariharan1731/my-fit">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/card-my-fit-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/card-my-fit-light.svg">
   <img alt="My Fit: AI calorie tracker and strength log connected to a Fitbit Air." src="assets/card-my-fit-dark.svg" width="100%">
 </picture>
-</a>
 
-**[My Fit](https://github.com/hariharan1731/my-fit)**: The fitness app I use every day. It logs food from a photo, voice, barcode or text, estimates Indian food with reference tables, reads Fitbit Air data via HealthKit, and streams live heart rate over Bluetooth LE.
+**My Fit** *(source private; preparing a public release)*: The fitness app I use every day. It logs food from a photo, voice, barcode or text, estimates Indian food with reference tables, reads Fitbit Air data via HealthKit, and streams live heart rate over Bluetooth LE.
 
-<a href="https://github.com/hariharan1731/Proj">
+<a href="https://github.com/hariharan1731/portfolio">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/card-portfolio-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/card-portfolio-light.svg">
@@ -59,7 +65,7 @@ I'm a second-year Computer Science student at SRM IST Tiruchirappalli. I'm drawn
 </picture>
 </a>
 
-**[Portfolio](https://github.com/hariharan1731/Proj)**: React + Vite on Vercel, with a serverless contact endpoint (validation, honeypot, throttling) and automated accessibility checks on desktop and mobile. [Live](https://proj-hari-b62b.vercel.app)
+**[Portfolio](https://github.com/hariharan1731/portfolio)**: React + Vite on Vercel, with a serverless contact endpoint (validation, honeypot, throttling) and automated accessibility checks on desktop and mobile. [Live](https://proj-hari-b62b.vercel.app)
 
 ## By the numbers
 
@@ -89,7 +95,7 @@ I'm a second-year Computer Science student at SRM IST Tiruchirappalli. I'm drawn
 
 ## Background
 
-Full-stack developer intern at Marcello, Trichy (June–July 2026) · IEEE Student Member · Internshala Student Partner
+Software Developer Intern, CDI, NIT Tiruchirappalli (Dec 2026) · Full-stack developer intern, Marcello, Trichy (June–July 2026) · IEEE Student Member · Internshala Student Partner
 
 ## Activity
 

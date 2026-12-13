@@ -69,9 +69,12 @@ def banner(t):
                      + "</g>")
     css = (f".scroll{{animation:up 16s linear infinite}}@keyframes up{{to{{transform:translateY(-{len(LEDGER)*row}px)}}}}"
            ".scan{animation:scan 4s ease-in-out infinite}@keyframes scan{0%,100%{transform:translateY(0);opacity:0}"
-           "10%,90%{opacity:.55}50%{transform:translateY(" + str(ph - 70) + "px)}}"
+           "10%,90%{opacity:.16}50%{transform:translateY(" + str(ph - 70) + "px)}}"
            ".blink{animation:bl 1.1s steps(1) infinite}@keyframes bl{50%{opacity:0}}"
-           ".glow{animation:gl 6s ease-in-out infinite}@keyframes gl{50%{opacity:.35}}")
+           ".glow{animation:gl 6s ease-in-out infinite}@keyframes gl{50%{opacity:.35}}"
+           ".beam{animation:beam 7s ease-in-out infinite}@keyframes beam{0%{transform:translateX(-420px)}60%,100%{transform:translateX(1400px)}}"
+           ".orbit{transform-origin:94px 89px;animation:spin 18s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}"
+           ".live{animation:lv 2s ease-in-out infinite}@keyframes lv{50%{opacity:.25}}")
     body = (f'<rect width="{W}" height="{H}" rx="18" fill="{t["bg"]}"/>{grid(t, W, H)}'
             f'<defs><radialGradient id="g" cx="0.2" cy="0.3" r="0.7"><stop offset="0" stop-color="{t["b"]}" stop-opacity=".18"/>'
             f'<stop offset="1" stop-color="{t["b"]}" stop-opacity="0"/></radialGradient>'
@@ -80,14 +83,20 @@ def banner(t):
             f'<stop offset=".18" stop-color="{t["panel"]}" stop-opacity="0"/><stop offset=".82" stop-color="{t["panel"]}" stop-opacity="0"/>'
             f'<stop offset="1" stop-color="{t["panel"]}"/></linearGradient></defs>'
             f'<rect class="glow" width="{W}" height="{H}" rx="18" fill="url(#g)"/>'
+            f'<defs><linearGradient id="bm" x1="0" x2="1"><stop offset="0" stop-color="{t["ink"]}" stop-opacity="0"/>'
+            f'<stop offset=".5" stop-color="{t["ink"]}" stop-opacity=".07"/><stop offset="1" stop-color="{t["ink"]}" stop-opacity="0"/></linearGradient></defs>'
+            f'<rect class="beam" x="0" y="0" width="360" height="{H}" fill="url(#bm)" transform="skewX(-18)"/>'
+            f'<g class="orbit"><circle cx="94" cy="89" r="46" fill="none" stroke="{t["line"]}" stroke-dasharray="3 7"/>'
+            f'<circle cx="140" cy="89" r="3.5" fill="{t["a"]}"/></g>'
             # monogram: H and B sharing one stroke
             f'<g fill="none" stroke-width="5" stroke-linecap="round"><path stroke="{t["a"]}" d="M64 66v46M64 89h28M92 66v46"/>'
             f'<path stroke="{t["b"]}" d="M92 66h14a11.5 11.5 0 0 1 0 23h-14h16a11.5 11.5 0 0 1 0 23h-16"/></g>'
             + text(62, 196, "Hariharan B", 70, t["ink"], SANS, 700, extra='letter-spacing="-2"')
             + text(64, 244, "I build software that can", 26, t["ink"])
             + text(64, 280, "account for what it did.", 26, t["b"], SANS, 600)
-            + text(64, 334, "Backend · iOS · AI systems", 17, t["mute"], MONO)
-            + text(64, 362, "CSE '29 · SRM IST Tiruchirappalli", 17, t["mute"], MONO)
+            + f'<circle class="live" cx="70" cy="328" r="5" fill="{t["b"]}"/>'
+            + text(84, 334, "Software Developer Intern · CDI, NIT Tiruchirappalli", 17, t["ink"], MONO, 600)
+            + text(64, 364, "CSE undergraduate · SRM IST Tiruchirappalli", 15, t["mute"], MONO)
             # ledger panel
             + f'<rect x="{px}" y="{py}" width="{pw}" height="{ph}" rx="14" fill="{t["panel"]}" stroke="{t["line"]}"/>'
             f'<circle cx="{px+22}" cy="{py+22}" r="5" fill="{t["warn"]}"/><circle cx="{px+40}" cy="{py+22}" r="5" fill="{t["a"]}"/>'
@@ -103,7 +112,7 @@ def banner(t):
             + text(px + 165, py + ph - 17, "ok", 14, t["b"], MONO, 600)
             + f'<rect class="blink" x="{px+190}" y="{py+ph-31}" width="9" height="17" fill="{t["ink"]}"/>'
             + text(px + pw - 22, py + ph - 17, "Order-to-Audit benchmark", 13, t["mute"], MONO, anchor="end"))
-    return svg(W, H, "Hariharan B. I build software that can account for what it did. "
+    return svg(W, H, "Hariharan B, Software Developer Intern at CDI, NIT Tiruchirappalli. I build software that can account for what it did. "
                "An append-only audit log replays the Order-to-Audit benchmark.", css, body)
 
 
@@ -133,12 +142,12 @@ CARDS = {
         title="Smart EV", status="SwiftUI · Supabase · Razorpay",
         line="EV charging slots that cannot be double-booked, enforced by Postgres.",
         nodes=["iPhone", "Supabase", "Edge fn", "Razorpay"],
-        metrics=[("48", "Swift tests"), ("GiST", "overlap guard"), ("4", "edge functions")]),
+        metrics=[("48", "Swift tests"), ("GiST", "overlap guard"), ("4", "edge functions")], private=True),
     "my-fit": dict(
         title="My Fit", status="SwiftUI · SwiftData · HealthKit · Gemini",
         line="Calorie tracker, strength log and coach, wired to a Fitbit Air.",
         nodes=["Fitbit", "HealthKit", "My Fit", "Gemini"],
-        metrics=[("5", "ways to log food"), ("BLE", "live heart rate"), ("13.5k", "lines of Swift")]),
+        metrics=[("5", "ways to log food"), ("BLE", "live heart rate"), ("13.5k", "lines of Swift")], private=True),
     "portfolio": dict(
         title="Portfolio", status="React · Vite · Vercel functions",
         line="Personal site with a hardened contact endpoint and accessibility tests.",
@@ -161,8 +170,32 @@ def card(t, c):
             + text(64, 82, c["title"], 42, t["ink"], SANS, 700, extra='letter-spacing="-1"')
             + text(64, 118, c["status"], 17, t["b"], MONO)
             + text(64, 160, c["line"], 21, t["ink"])
-            + m + arch(t, 616, 200, c["nodes"]))
+            + m + arch(t, 616, 200, c["nodes"])
+            + (f'<rect x="{W-252}" y="44" width="200" height="34" rx="17" fill="none" stroke="{t["mute"]}"/>'
+               + text(W - 152, 66, "SOURCE PRIVATE", 13, t["mute"], MONO, 600, "middle", 'letter-spacing="1.5"') if c.get("private") else ""))
     return svg(W, H, f'{c["title"]}: {c["line"]} ' + ", ".join(f"{a} {b}" for a, b in c["metrics"]), css, body)
+
+
+def internship(t):
+    W, H = 1200, 250
+    weeks = ["4 Dec", "11 Dec", "18 Dec", "25 Dec", "31 Dec"]
+    x0, x1, y = 640, 1130, 150
+    ticks = "".join(f'<circle cx="{x0+i*(x1-x0)/4}" cy="{y}" r="6" fill="{t["bg"]}" stroke="{t["b"]}" stroke-width="2"/>'
+                    + text(x0 + i * (x1 - x0) / 4, y + 34, d, 13, t["mute"], MONO, anchor="middle") for i, d in enumerate(weeks))
+    css = (".flow{stroke-dasharray:6 10;animation:fl 1.6s linear infinite}@keyframes fl{to{stroke-dashoffset:-16}}"
+           ".live{animation:lv 2s ease-in-out infinite}@keyframes lv{50%{opacity:.25}}")
+    body = (f'<rect x="1" y="1" width="{W-2}" height="{H-2}" rx="16" fill="{t["bg"]}" stroke="{t["line"]}"/>'
+            f'<rect x="1" y="1" width="6" height="{H-2}" rx="3" fill="{t["a"]}"/>'
+            f'<circle class="live" cx="72" cy="58" r="6" fill="{t["b"]}"/>'
+            + text(88, 64, "CURRENT ROLE", 14, t["b"], MONO, 600, extra='letter-spacing="2"')
+            + text(64, 118, "Software Developer Intern", 40, t["ink"], SANS, 700, extra='letter-spacing="-1"')
+            + text(64, 158, "Centre for Digital Infrastructure (CDI)", 21, t["ink"])
+            + text(64, 190, "NIT Tiruchirappalli · Winter 2026 · onsite", 17, t["mute"], MONO)
+            + text(x0, 64, "4-week internship", 14, t["mute"], MONO)
+            + f'<path d="M{x0} {y}H{x1}" stroke="{t["line"]}" stroke-width="3"/>'
+            f'<path class="flow" d="M{x0} {y}H{x1}" stroke="{t["b"]}" stroke-width="3"/>' + ticks)
+    return svg(W, H, "Current role: Software Developer Intern, Centre for Digital Infrastructure, NIT Tiruchirappalli, "
+               "Winter 2026, 4 to 31 December, onsite.", css, body)
 
 
 def metrics(t):
@@ -236,6 +269,7 @@ if __name__ == "__main__":
         if mode == "static":
             (OUT / f"banner-{name}.svg").write_text(banner(t))
             (OUT / f"metrics-{name}.svg").write_text(metrics(t))
+            (OUT / f"internship-{name}.svg").write_text(internship(t))
             (OUT / f"footer-{name}.svg").write_text(footer(t))
             for key, c in CARDS.items():
                 (OUT / f"card-{key}-{name}.svg").write_text(card(t, c))
