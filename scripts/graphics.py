@@ -18,9 +18,9 @@ SANS = "-apple-system,BlinkMacSystemFont,'SF Pro Display','Segoe UI',Inter,Helve
 MONO = "ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace"
 T = {
     "dark":  dict(bg="#0A0C0F", panel="#101318", raise_="#151920", line="#232933", faint="#1A1F27",
-                  ink="#E8ECF1", sub="#B4BCC7", mute="#7D8794", c="#22D3EE", c2="#67E8F9", glow=".22"),
+                  ink="#EEF1F5", sub="#C3CAD3", mute="#9AA4B1", c="#22D3EE", c2="#67E8F9", glow=".22"),
     "light": dict(bg="#F7F8FA", panel="#FFFFFF", raise_="#F1F3F6", line="#DDE1E7", faint="#E9ECF0",
-                  ink="#0D1117", sub="#3B4452", mute="#5F6977", c="#0891B2", c2="#06B6D4", glow=".12"),
+                  ink="#0D1117", sub="#2F3742", mute="#4A5361", c="#0891B2", c2="#06B6D4", glow=".12"),
 }
 CALM = "@media (prefers-reduced-motion:reduce){*{animation:none!important}}"
 INTERN = dict(title="Software Developer Intern", official="CDI Software Developer Intern – Winter 2026",
@@ -102,29 +102,29 @@ def hero(t, today):
     for i, (name, x, y) in enumerate(NODES):
         hub = name in ("postgres", "ai")
         net += (f'<circle cx="{x}" cy="{y}" r="{18 if hub else 13}" fill="none" stroke="{t["c"]}" stroke-opacity=".35">'
-                f'<animate attributeName="r" values="{12 if hub else 9};{24 if hub else 18}" dur="3s" begin="{i*.4:.1f}s" repeatCount="indefinite"/>'
-                f'<animate attributeName="stroke-opacity" values=".45;0" dur="3s" begin="{i*.4:.1f}s" repeatCount="indefinite"/></circle>'
+                f'<animate attributeName="r" values="{12 if hub else 9};{24 if hub else 18}" dur="4s" begin="{i*.55:.1f}s" repeatCount="indefinite"/>'
+                f'<animate attributeName="stroke-opacity" values=".4;0" dur="4s" begin="{i*.55:.1f}s" repeatCount="indefinite"/></circle>'
                 f'<circle cx="{x}" cy="{y}" r="{7 if hub else 5}" fill="{t["panel"]}" stroke="{t["c"] if hub else t["sub"]}" stroke-width="2"/>'
-                + tx(x, y - (16 if hub else 13), name, 13, t["mute"], MONO, anchor="middle"))
-    css = (".sw{animation:sw 9s ease-in-out infinite}@keyframes sw{0%{transform:translateX(-500px)}55%,100%{transform:translateX(1500px)}}"
+                + tx(x, y - (16 if hub else 13), name, 14, t["mute"], MONO, anchor="middle"))
+    css = (".sw{animation:sw 14s cubic-bezier(.45,0,.55,1) infinite}@keyframes sw{0%{transform:translateX(-500px)}55%,100%{transform:translateX(1500px)}}"
            ".cur{animation:bl 1.1s steps(1) infinite}@keyframes bl{50%{opacity:0}}"
            ".live{animation:lv 2.2s ease-in-out infinite}@keyframes lv{50%{opacity:.3}}")
     body = (frame(t, W, H) + pr + f'<rect width="{W}" height="{H}" rx="20" fill="url(#gl)"/>'
             + f'<rect width="{W}" height="{H}" rx="20" fill="url(#fadeL)" opacity=".6"/>' + net
             + f'<rect class="sw" x="0" y="0" width="420" height="{H}" fill="url(#sweep)" transform="skewX(-14)"/>'
             + monogram(t, 64, 56, 60)
-            + tx(140, 96, "hariharan1731", 16, t["mute"], MONO)
+            + tx(140, 96, "hariharan1731", 17, t["mute"], MONO)
             + tx(60, 218, "Hariharan B", 96, t["ink"], SANS, 700, ls="-3.5")
-            + tx(64, 268, "Software engineer · backend · iOS · intelligent systems", 23, t["sub"])
+            + tx(64, 268, "CSE undergraduate · backend · iOS · intelligent systems", 23, t["sub"])
             + f'<rect x="64" y="294" width="{len(role)*9.7+56:.0f}" height="38" rx="19" fill="{t["panel"]}" stroke="{t["line"]}"/>'
             + f'<circle class="live" cx="86" cy="313" r="5" fill="{t["c"]}"/>'
             + tx(102, 319, role, 16, t["ink"], MONO, 500)
             # terminal strip
             + f'<rect x="64" y="362" width="712" height="64" rx="12" fill="{t["panel"]}" stroke="{t["line"]}"/>'
-            + tx(86, 389, "~ $ cat principles", 14, t["mute"], MONO)
-            + tx(86, 412, "the database is the last line of defence · history is append-only · AI proposes, code decides", 12, t["c"], MONO)
-            + f'<rect class="cur" x="250" y="377" width="8" height="16" fill="{t["c"]}"/>')
-    return svg(W, H, f"Hariharan B. Software engineer working on backend, iOS and intelligent systems. {role}.", css, body, defs)
+            + tx(86, 389, "~ $ cat principles", 15, t["mute"], MONO)
+            + tx(86, 412, "the database is the last line of defence · history is append-only · AI proposes, code decides", 12.5, t["c"], MONO)
+            + f'<rect class="cur" x="262" y="377" width="8" height="16" fill="{t["c"]}"/>')
+    return svg(W, H, f"Hariharan B. CSE undergraduate building backend, iOS and intelligent systems. {role}. The graph on the right is decorative.", css, body, defs)
 
 
 # ---------------------------------------------------------------- experience
@@ -140,7 +140,7 @@ def experience(t, today):
         x = x0 + k * (x1 - x0) / 4
         done = (k / 4) <= frac + 1e-9
         ticks += (f'<circle cx="{x}" cy="{y}" r="6.5" fill="{t["c"] if done else t["panel"]}" stroke="{t["c"] if done else t["line"]}" stroke-width="2"/>'
-                  + tx(x, y + 34, d, 13, t["mute"], MONO, anchor="middle"))
+                  + tx(x, y + 34, d, 14, t["mute"], MONO, anchor="middle"))
     px = x0 + frac * (x1 - x0)
     head = (f'<circle cx="{px:.1f}" cy="{y}" r="10" fill="none" stroke="{t["c"]}"><animate attributeName="r" values="8;16" dur="2s" repeatCount="indefinite"/>'
             f'<animate attributeName="stroke-opacity" values=".8;0" dur="2s" repeatCount="indefinite"/></circle>') if st == "CURRENT" else ""
@@ -148,14 +148,14 @@ def experience(t, today):
     dur = f'{i["start"].day} Dec – {i["end"].day} Dec 2026 · 4 weeks · onsite'
     body = (frame(t, W, H)
             + f'<rect x="1" y="24" width="4" height="{H-48}" rx="2" fill="{t["c"]}"/>'
-            + tx(60, 58, "EXPERIENCE", 13, t["mute"], MONO, 600, ls="2.5")
-            + f'<rect x="196" y="40" width="{len(st)*9+28}" height="26" rx="13" fill="none" stroke="{pill_fill}"/>'
-            + tx(210, 58, st, 12, pill_fill, MONO, 700, ls="1.5")
+            + tx(60, 58, "EXPERIENCE", 14, t["mute"], MONO, 600, ls="2.5")
+            + f'<rect x="200" y="40" width="{len(st)*10+28}" height="26" rx="13" fill="none" stroke="{pill_fill}"/>'
+            + tx(214, 58, st, 13, pill_fill, MONO, 700, ls="1.5")
             + tx(58, 116, i["title"], 42, t["ink"], SANS, 700, ls="-1.2")
             + tx(60, 152, i["org"], 21, t["sub"], SANS, 500)
             + tx(60, 180, i["inst"].replace("National Institute of Technology", "NIT"), 17, t["mute"])
-            + tx(60, 214, dur, 14, t["mute"], MONO)
-            + tx(x0, 70, i["official"], 12, t["mute"], MONO)
+            + tx(60, 214, dur, 15, t["mute"], MONO)
+            + tx(x0, 70, i["official"], 13, t["mute"], MONO)
             + f'<path d="M{x0} {y}H{x1}" stroke="{t["line"]}" stroke-width="3" stroke-linecap="round"/>'
             + (f'<path class="flow" d="M{x0} {y}H{px:.1f}" stroke="{t["c"]}" stroke-width="3"/>' if frac > 0 else "")
             + (f'<path d="M{x0} {y}H{px:.1f}" stroke="{t["c"]}" stroke-width="3" stroke-linecap="round" opacity=".55"/>' if frac > 0 else "")
@@ -166,7 +166,7 @@ def experience(t, today):
 
 # ---------------------------------------------------------------- project cards
 def arch(t, x, y, nodes, uid):
-    bw, gap, out = 94, 26, ""
+    bw, gap, out = 96, 20, ""
     total = len(nodes) * bw + (len(nodes) - 1) * gap
     for k, n in enumerate(nodes):
         bx = x + k * (bw + gap)
@@ -180,17 +180,17 @@ def arch(t, x, y, nodes, uid):
 
 CARDS = {
     "order-to-audit": dict(t="Order-to-Audit", line="Purchase-to-payment ledger a factory can audit.",
-                           chips=["Java 21", "Spring Boot", "PostgreSQL", "Docker"], nodes=["browser", "spring", "services", "postgres"],
-                           m=[("593", "tests"), ("94.5%", "line coverage"), ("13", "migrations")]),
+                           chips=["Java 21", "Spring Boot", "PostgreSQL", "Docker"], nodes=["browser", "controllers", "services", "postgres"],
+                           m=[("593", "tests · CI"), ("94.5%", "coverage"), ("13", "migrations")]),
     "smart-ev": dict(t="Smart EV", line="EV charger booking that can't double-book.",
                      chips=["SwiftUI", "Supabase", "Razorpay"], nodes=["iphone", "supabase", "edge fn", "razorpay"],
-                     m=[("48", "Swift tests"), ("GiST", "overlap guard"), ("4", "edge functions")], private=True),
+                     m=[("48", "tests · local"), ("GiST", "overlap guard"), ("4", "edge functions")], private=True),
     "my-fit": dict(t="My Fit", line="Calorie tracker and strength coach on a Fitbit Air.",
-                   chips=["SwiftUI", "SwiftData", "HealthKit", "Gemini"], nodes=["fitbit", "healthkit", "my fit", "gemini"],
-                   m=[("5", "ways to log food"), ("BLE", "live heart rate"), ("13.5k", "lines of Swift")], private=True),
+                   chips=["SwiftUI", "SwiftData", "HealthKit", "Gemini"], nodes=["fitbit", "healthkit", "my fit", "ai opt-in"],
+                   m=[("26", "tests · local"), ("5", "logging modes"), ("BLE", "heart rate")], private=True),
     "portfolio": dict(t="Portfolio", line="Personal site with a hardened contact API.",
                       chips=["React", "Vite", "Vercel"], nodes=["visitor", "react", "vercel fn", "resend"],
-                      m=[("16", "test runs"), ("0", "axe violations"), ("0", "vuln. deps")]),
+                      m=[("12", "tests · CI"), ("0", "axe violations"), ("0", "open alerts")]),
 }
 
 
@@ -208,14 +208,14 @@ def card(t, key, c):
     W, H = 1000, 260
     m = ""
     for k, (big, small) in enumerate(c["m"]):
-        mx = 60 + k * 150
-        m += tx(mx, 210, big, 32, t["ink"], SANS, 700, ls="-.5") + tx(mx, 236, small, 14, t["mute"], MONO)
+        mx = 60 + k * 158
+        m += tx(mx, 210, big, 32, t["ink"], SANS, 700, ls="-.5") + tx(mx, 237, small, 15, t["mute"], MONO)
     priv = (f'<rect x="{W-210}" y="34" width="170" height="28" rx="14" fill="none" stroke="{t["line"]}"/>'
-            + tx(W - 125, 53, "SOURCE PRIVATE", 12, t["mute"], MONO, 600, "middle", "1.5")) if c.get("private") else (
-            f'<circle cx="{W-56}" cy="48" r="5" fill="{t["c"]}"/>' + tx(W - 70, 53, "public", 13, t["mute"], MONO, anchor="end"))
+            + tx(W - 125, 53, "SOURCE PRIVATE", 13, t["mute"], MONO, 600, "middle", "1.5")) if c.get("private") else (
+            f'<circle cx="{W-56}" cy="48" r="5" fill="{t["c"]}"/>' + tx(W - 70, 53, "public", 14, t["mute"], MONO, anchor="end"))
     body = (frame(t, W, H) + tx(60, 76, c["t"], 40, t["ink"], SANS, 700, ls="-1")
             + tx(60, 112, c["line"], 21, t["sub"]) + chip_row(t, 60, 134, c["chips"]) + m
-            + arch(t, 520, 186, c["nodes"], key) + priv)
+            + arch(t, 540, 186, c["nodes"], key) + priv)
     return svg(W, H, f'{c["t"]}: {c["line"]} Built with {", ".join(c["chips"])}. ' + ", ".join(f"{a} {b}" for a, b in c["m"]) + ("." if not c.get("private") else ". Source private."), "", body)
 
 
@@ -233,7 +233,7 @@ def stack(t):
     body = frame(t, W, H)
     for k, (label, items) in enumerate(STACK):
         y = 40 + k * rowh
-        body += tx(48, y + 21, label, 12, t["c"], MONO, 700, ls="2") + chip_row(t, 150, y, items, 13.5)
+        body += tx(48, y + 21, label, 13, t["c"], MONO, 700, ls="1.5") + chip_row(t, 150, y, items, 13.5)
         if k < len(STACK) - 1:
             body += f'<path d="M48 {y+rowh-8}H{W-48}" stroke="{t["faint"]}"/>'
     return svg(W, H, "Technology I have shipped with. " + ". ".join(f"{l}: {', '.join(i)}" for l, i in STACK) + ".", "", body)
@@ -241,14 +241,14 @@ def stack(t):
 
 # ---------------------------------------------------------------- metrics
 def metrics(t):
-    items = [("653", "automated tests"), ("94.5%", "backend line coverage"), ("17", "browser tests in CI"), ("0", "open security alerts")]
+    items = [("605", "tests passing in CI"), ("74", "more tests, run locally"), ("94.5%", "line coverage, gated"), ("0", "open alerts reported")]
     W, H = 1000, 136
     body = frame(t, W, H)
     for k, (big, small) in enumerate(items):
         cx = 125 + k * 250
         if k:
             body += f'<path d="M{cx-125} 34V102" stroke="{t["line"]}"/>'
-        body += tx(cx, 76, big, 42, t["ink"], SANS, 700, "middle", "-1") + tx(cx, 106, small, 14, t["mute"], MONO, anchor="middle")
+        body += tx(cx, 76, big, 42, t["ink"], SANS, 700, "middle", "-1") + tx(cx, 106, small, 15, t["mute"], MONO, anchor="middle")
     return svg(W, H, "Engineering metrics: " + ", ".join(f"{a} {b}" for a, b in items) + ".", "", body)
 
 
@@ -260,7 +260,7 @@ def footer(t):
                     f'<animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.1;.9;1" dur="6s" begin="-{k*1.5}s" repeatCount="indefinite"/></circle>' for k in range(4))
     body = (f'<path d="{d}" fill="none" stroke="{t["line"]}" stroke-width="1.5"/>' + parts + monogram(t, 578, 8, 44)
             + tx(600, 104, "record events · never overwrite them", 15, t["sub"], MONO, anchor="middle")
-            + tx(600, 130, "Tiruchirappalli, India · graphics are plain SVG, redrawn daily by a GitHub Action", 12, t["mute"], MONO, anchor="middle"))
+            + tx(600, 130, "Tiruchirappalli, India · plain SVG, redrawn daily by a GitHub Action", 13, t["mute"], MONO, anchor="middle"))
     return svg(W, H, "Record events, never overwrite them. Tiruchirappalli, India.", "", body)
 
 
@@ -281,10 +281,10 @@ def activity(t, weeks, total, start, end, starts=None):
     for k, s in enumerate(starts or []):
         y_, mth, d = map(int, s.split("-"))
         if d <= 7:
-            labels += tx(round(x0 + k * step, 1), base + 24, MONTHS[mth - 1], 12, t["mute"], MONO)
+            labels += tx(round(x0 + k * step, 1), base + 24, MONTHS[mth - 1], 13, t["mute"], MONO)
     body = (frame(t, W, H) + tx(x0, 46, f"{total}", 26, t["ink"], SANS, 700)
             + tx(x0 + 20 + len(str(total)) * 15, 46, f"contributions · {active} active weeks", 15, t["sub"], MONO)
-            + tx(W - x0, 46, f"{start} → {end}", 13, t["mute"], MONO, anchor="end") + bars + labels)
+            + tx(W - x0, 46, f"{start} → {end}", 14, t["mute"], MONO, anchor="end") + bars + labels)
     return svg(W, H, f"{total} GitHub contributions from {start} to {end}, {active} active weeks.", "", body)
 
 

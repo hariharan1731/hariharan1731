@@ -1,7 +1,7 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/hero-light.svg">
-  <img alt="Hariharan B: software engineer working on backend, iOS and intelligent systems. Software Developer Intern at CDI, NIT Tiruchirappalli." src="assets/hero-dark.svg" width="100%">
+  <img alt="Hariharan B: CSE undergraduate and Software Developer Intern at CDI, NIT Tiruchirappalli, building backend, iOS and intelligent systems." src="assets/hero-dark.svg" width="100%">
 </picture>
 
 <p align="center"><a href="https://proj-three-kappa.vercel.app"><b>Portfolio</b></a> · <a href="https://www.linkedin.com/in/hariharan17128"><b>LinkedIn</b></a> · <a href="mailto:hariharanb953@gmail.com"><b>Email</b></a></p>
@@ -20,7 +20,7 @@ CSE undergraduate at SRM IST Tiruchirappalli. I build systems where being wrong 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/card-order-to-audit-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/card-order-to-audit-light.svg">
-  <img alt="Order-to-Audit: purchase-to-payment ledger, Java 21 and Spring Boot, 593 tests, 94.5 percent line coverage" src="assets/card-order-to-audit-dark.svg" width="100%">
+  <img alt="Order-to-Audit: purchase-to-payment ledger in Java 21 and Spring Boot; 593 tests and 94.5 percent line coverage in GitHub CI" src="assets/card-order-to-audit-dark.svg" width="100%">
 </picture>
 </a>
 
@@ -29,20 +29,20 @@ CSE undergraduate at SRM IST Tiruchirappalli. I build systems where being wrong 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/card-my-fit-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/card-my-fit-light.svg">
-  <img alt="My Fit: SwiftUI calorie tracker and strength coach connected to a Fitbit Air. Source private." src="assets/card-my-fit-dark.svg" width="100%">
+  <img alt="My Fit: SwiftUI calorie tracker and strength coach on a Fitbit Air; 26 tests run locally; AI is opt-in. Source private." src="assets/card-my-fit-dark.svg" width="100%">
 </picture>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/card-smart-ev-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/card-smart-ev-light.svg">
-  <img alt="Smart EV: SwiftUI EV charger booking backed by Supabase, with a Postgres overlap guard. Source private." src="assets/card-smart-ev-dark.svg" width="100%">
+  <img alt="Smart EV: SwiftUI EV charger booking on Supabase with a Postgres overlap guard; 48 tests run locally. Source private." src="assets/card-smart-ev-dark.svg" width="100%">
 </picture>
 
 <a href="https://github.com/hariharan1731/portfolio">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/card-portfolio-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/card-portfolio-light.svg">
-  <img alt="Portfolio: React and Vite site on Vercel with a tested contact API and zero axe violations" src="assets/card-portfolio-dark.svg" width="100%">
+  <img alt="Portfolio: React and Vite site on Vercel; 12 tests in GitHub CI, zero axe violations, zero open Dependabot alerts" src="assets/card-portfolio-dark.svg" width="100%">
 </picture>
 </a>
 
@@ -59,7 +59,7 @@ CSE undergraduate at SRM IST Tiruchirappalli. I build systems where being wrong 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/metrics-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/metrics-light.svg">
-  <img alt="653 automated tests, 94.5 percent backend line coverage, 17 browser tests in CI, 0 open security alerts" src="assets/metrics-dark.svg" width="100%">
+  <img alt="605 tests passing in GitHub CI, 74 more tests run locally, 94.5 percent line coverage enforced by a gate, 0 open alerts reported" src="assets/metrics-dark.svg" width="100%">
 </picture>
 
 <picture>
@@ -67,6 +67,8 @@ CSE undergraduate at SRM IST Tiruchirappalli. I build systems where being wrong 
   <source media="(prefers-color-scheme: light)" srcset="assets/activity-light.svg">
   <img alt="Weekly GitHub contributions over the last year" src="assets/activity-dark.svg" width="100%">
 </picture>
+
+**CI** = GitHub Actions on the public repos (Order-to-Audit 593 incl. 17 browser tests, Portfolio 12). **Local** = Xcode simulator runs for the private iOS apps (My Fit 26, Smart EV 48), 13 Dec 2026. **Alerts** = no open Dependabot or secret-scanning alerts: none reported, not a guarantee of no vulnerabilities.
 
 
 <picture>
