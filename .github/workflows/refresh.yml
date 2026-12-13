@@ -1,0 +1,23 @@
+name: refresh graphics
+on:
+  schedule:
+    - cron: "47 19 * * *"   # 01:17 IST daily: internship status, timeline and activity stay current
+    - cron: "35 18 31 12 *" # 00:05 IST on 1 Jan: flips the internship card to COMPLETED on time
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  refresh:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/graphics.py static
+      - run: python3 scripts/graphics.py activity
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - run: |
+          git diff --quiet -- assets && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore: refresh profile graphics" -- assets
+          git push
